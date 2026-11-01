@@ -67,7 +67,7 @@ class UserLoginLogoutTest(TestCase):
         user.save()
         response = self.client.post(reverse('login'), {'username': user.username, 'password': 'pw', 'next': reverse('tasks:home')}, follow=True)
         self.assertTrue(response.context['user'].is_authenticated)
-        response = self.client.get(reverse('logout'))
+        response = self.client.post(reverse('logout'))
         self.assertFalse(response.context['user'].is_authenticated)
         self.assertTemplateUsed(response, 'registration/logged_out.html')
 
@@ -77,7 +77,7 @@ class UserLoginLogoutTest(TestCase):
         user.save()
         response = self.client.post(reverse('login'), {'username': user.username, 'password': 'pw', 'next': reverse('tasks:home')}, follow=True)
         self.assertTrue(response.context['user'].is_authenticated)
-        response = self.client.get(reverse('logout') + '?next=' + reverse('tasks:projects'), follow=True)
+        response = self.client.post(reverse('logout') + '?next=' + reverse('tasks:projects'), follow=True)
         self.assertFalse(response.context['user'].is_authenticated)
         self.assertTemplateUsed(response, 'tasks/project_list.html')
 

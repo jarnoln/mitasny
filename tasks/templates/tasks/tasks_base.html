@@ -72,7 +72,12 @@
       <ul class="nav navbar-nav navbar-right">
 {% if user.is_authenticated %}
         <li> <a href="{% url 'tasks:user' user.username %}">{{ user.username }}</a> </li>
-        <li> <a href="{% url 'logout' %}?next={% url 'tasks:projects' %}"> {% trans 'Logout' %} </a> </li>
+        <li>
+          <form method="post" action="{% url 'logout' %}?next={% url 'tasks:projects' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link navbar-btn">{% trans 'Logout' %}</button>
+          </form>
+        </li>
 {% else %}
         <li> <a href="{% url 'login' %}"> {% trans 'Login' %} </a> </li>
         <li> <a href="{% url 'tasks:register' %}"> {% trans 'Register' %} </a> </li>
